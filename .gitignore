@@ -4,4 +4,4 @@ venv/
 conversations/
 __pycache__/
 *.pyc
-.idea/.idea/
+.idea/
