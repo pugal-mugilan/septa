@@ -7,7 +7,7 @@ one sitting.
 
 Built as Week 14 of my AI/ML engineering transition. This is `v0` — the
 pedagogical version, where every line is mine. Later weeks add LangGraph
-(Week 15), observability (Week 16), and production deployment (Month 4+).
+(Week 18), observability (Week 16), and production deployment (Month 4+).
 
 ---
 
@@ -18,7 +18,7 @@ Septa is an agent that uses two tools:
 | Tool | Does | Service |
 |---|---|---|
 | `classify_issue` | Predicts whether a GitHub issue will be resolved within 7 days | [github-issue-triage](https://github.com/pugal-mugilan/github-issue-triage) |
-| `search_docs` | Hybrid retrieval (BM25 + dense + reranker) over indexed Q&A | [hybrid-rag-retriever](https://github.com/pugal-mugilan/hybrid-rag-retriver) |
+| `search_docs` | Hybrid retrieval (BM25 + dense + reranker) over indexed Q&A | [hybrid-rag-retriever](https://github.com/pugal-mugilan/hybrid-rag-retriever) |
 
 Claude (claude-sonnet-4-6) is the reasoning engine. Septa itself is the glue:
 system prompt + tool schemas + the loop.
@@ -115,7 +115,7 @@ cd ../github-issue-triage
 uvicorn app.main:app --port 8000
 
 # Terminal 2 — Qdrant + the retriever
-cd ../hybrid-rag-retriver
+cd ../hybrid-rag-retriever
 docker compose up -d
 uvicorn app.main:app --port 8001
 ```
@@ -157,7 +157,7 @@ Four Python files. Fewer than 250 lines total. Readable in one sitting.
 - **Retriever queries take ~22s.** Upstream BM25 bottleneck — see
   `BACKLOG.md` for the Week 15/16 fix.
 - **No token budget per session.** Trust `MAX_ITERATIONS` for now.
-- **Sequential tool calls.** Parallel calls land in Week 15.
+- **Sequential tool calls.** Parallel calls land in Week 18.
 
 ---
 
