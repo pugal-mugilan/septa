@@ -75,6 +75,19 @@ def run_agent(messages: list) -> list:
             messages=messages,
         )
 
+        # --- Was Claude cut off by the token limit? ---
+        # A cut-off response may hold a half-written tool call. Keep only the
+        # text, so no tool_use is left in history without a tool_result.
+        if response.stop_reason == "max_tokens":
+            partial = extract_text(response.content)
+            notice = f"[Response cut off: hit the {MAX_TOKENS}-token limit.]"
+            messages.append({
+                "role": "assistant",
+                "content": [{"type": "text", "text": f"{partial}\n{notice}".strip()}],
+            })
+            return messages
+
+
         # --- Append Claude's response to the conversation ---
         # We ALWAYS append, whether it's a tool call or final answer.
         # The next iteration (or the user) needs to see what Claude said.
