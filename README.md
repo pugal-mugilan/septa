@@ -147,7 +147,7 @@ septa/
 └── .env.example
 ```
 
-Four Python files. Fewer than 250 lines total. Readable in one sitting.
+Three Python files, about 530 lines including comments. Readable in one sitting.
 
 ---
 
